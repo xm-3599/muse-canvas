@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Muse Canvas · 分镜连接器",
+  "version": "2.0.0",
+  "description": "把本机画布的镜头指令与参考帧带入 Muse，将选定视频回传给原镜头。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://muse.ai/*",
+    "https://www.muse.ai/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "canvas.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://muse.ai/*",
+        "https://www.muse.ai/*"
+      ],
+      "js": [
+        "composer.js",
+        "muse.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
